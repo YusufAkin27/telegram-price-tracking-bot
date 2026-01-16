@@ -1,0 +1,66 @@
+spring:
+  application:
+    name: telegram-trendyol-bot
+  
+  datasource:
+    url: jdbc:postgresql://localhost:5432/trendyol_bot
+    username: postgres
+    password: 123456
+    driver-class-name: org.postgresql.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+  
+  # Email ayarları (Brevo SMTP)
+  mail:
+    enabled: true
+    host: smtp-relay.brevo.com
+    port: 587
+    username: //email brevo username
+    password: //email brevo password
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+    from: no-reply@yusufakin.online
+
+telegram:
+  bot:
+    token: //telegram token
+    username: //telegram username
+
+trendyol:
+  scraper:
+    timeout: 30000  # 30 saniye (bağlantı sorunları için artırıldı)
+    retry-count: 3
+    delay-min: 2000  # Minimum bekleme süresi artırıldı
+    delay-max: 5000  # Maksimum bekleme süresi artırıldı
+
+scheduler:
+  price-check-interval: 1800000  # 30 dakika (1800000 ms = 30 * 60 * 1000 ms)
+
+bot:
+  allowed-group-ids: //group id
+  admin-chat-id: //chat id
+
+logging:
+  level:
+    com.trendyol.bot: INFO
+    org.springframework.web: INFO
+    org.hibernate: WARN
+    # Telegram bot 409 Conflict hatalarını azalt (sadece ilk hatayı göster)
+    org.telegram.telegrambots: WARN
+    org.telegram.telegrambots.updatesreceivers.DefaultBotSession: WARN
+    # 409 Conflict hatası için özel log seviyesi - WARN seviyesine düşürüldü
+    org.telegram.telegrambots.meta.exceptions.TelegramApiRequestException: WARN
